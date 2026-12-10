@@ -1,0 +1,43 @@
+<section class="form-panel" *ngIf="states$ | async as states">
+  <div class="panel-header">
+    <div>
+      <p>Master Data</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/cities">Back to Cities</a>
+  </div>
+
+  <form [formGroup]="cityForm" (ngSubmit)="saveCity()">
+    <label>
+      City Name
+      <input type="text" formControlName="name" placeholder="Bengaluru">
+    </label>
+    <label>
+      State
+      <select formControlName="stateId">
+        <option *ngFor="let state of states" [ngValue]="state.id">{{ state.name }}</option>
+      </select>
+    </label>
+    <label>
+      Tier
+      <select formControlName="tier">
+        <option *ngFor="let tier of tiers">{{ tier }}</option>
+      </select>
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="cityForm.invalid && cityForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/cities">Cancel</a>
+        <button type="submit">{{ cityId ? 'Submit Changes' : 'Submit City' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

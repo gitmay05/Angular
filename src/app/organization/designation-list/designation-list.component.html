@@ -1,0 +1,42 @@
+<section class="panel" *ngIf="vm$ | async as vm">
+  <div class="panel-header">
+    <div>
+      <p>Organization</p>
+      <h2>Designations</h2>
+    </div>
+    <a class="primary-action" routerLink="/designations/new">Add Designation</a>
+  </div>
+
+  <div class="filters">
+    <label>
+      Search
+      <input type="search" placeholder="Designation or level" [(ngModel)]="searchTerm">
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Department</th>
+          <th>Level</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let designation of filteredDesignations(vm.designations); trackBy: trackByDesignationId">
+          <td>{{ designation.title }}</td>
+          <td>{{ departmentName(vm.departments, designation.departmentId) }}</td>
+          <td>{{ designation.level }}</td>
+          <td><span class="status" [class.inactive]="designation.status === 'Inactive'">{{ designation.status }}</span></td>
+          <td class="actions">
+            <a class="ghost" [routerLink]="['/designations', designation.id, 'edit']">Edit</a>
+            <button type="button" class="danger" (click)="deleteDesignation(designation)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+<section class="form-layout">
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <p>Employee Record</p>
+        <h2>{{ pageTitle }}</h2>
+      </div>
+      <a routerLink="/employees">Back to List</a>
+    </div>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="saveEmployee()">
+      <label>
+        Full Name
+        <input type="text" formControlName="name" placeholder="Enter employee name">
+        <small *ngIf="employeeForm.controls.name.invalid && employeeForm.controls.name.touched">Name must be at least 3 characters.</small>
+      </label>
+      <label>
+        Role
+        <input type="text" formControlName="role" placeholder="e.g. Backend Engineer">
+      </label>
+      <label>
+        Department
+        <select formControlName="department">
+          <option *ngFor="let department of departments">{{ department }}</option>
+        </select>
+      </label>
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="name@company.com">
+        <small *ngIf="employeeForm.controls.email.invalid && employeeForm.controls.email.touched">Enter a valid email address.</small>
+      </label>
+      <label>
+        Phone
+        <input type="tel" formControlName="phone" placeholder="+91 98765 43210">
+      </label>
+      <label>
+        Location
+        <input type="text" formControlName="location" placeholder="City">
+      </label>
+      <label>
+        Joining Date
+        <input type="date" formControlName="joiningDate">
+      </label>
+      <label>
+        Annual Salary
+        <input type="number" formControlName="salary" min="100000">
+      </label>
+      <label>
+        Status
+        <select formControlName="status">
+          <option *ngFor="let status of statuses">{{ status }}</option>
+        </select>
+      </label>
+      <label>
+        Manager
+        <input type="text" formControlName="manager" placeholder="Reporting manager">
+      </label>
+
+      <div class="form-actions">
+        <p *ngIf="employeeForm.invalid && employeeForm.touched">Please complete all required fields correctly.</p>
+        <span>
+          <a class="cancel-action" routerLink="/employees">Cancel</a>
+          <button type="submit">{{ employeeId ? 'Submit Changes' : 'Submit Employee' }}</button>
+        </span>
+      </div>
+    </form>
+  </article>
+
+  <aside class="guide">
+    <h3>Project Features</h3>
+    <p>This page uses Angular routing, reactive forms, validation, route params, service-based CRUD, and localStorage persistence.</p>
+  </aside>
+</section>

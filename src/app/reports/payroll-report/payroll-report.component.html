@@ -1,0 +1,33 @@
+<section class="panel" *ngIf="vm$ | async as vm">
+  <div class="panel-header">
+    <div>
+      <p>Reports</p>
+      <h2>Payroll Report</h2>
+    </div>
+    <strong>{{ vm.monthlyPayroll | currency:'INR':'symbol':'1.0-0' }} / month</strong>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Annual Salary</th>
+          <th>Monthly Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of vm.employees">
+          <td>
+            <strong>{{ employee.name }}</strong>
+            <small>{{ employee.role }}</small>
+          </td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.salary | currency:'INR':'symbol':'1.0-0' }}</td>
+          <td>{{ employee.salary / 12 | currency:'INR':'symbol':'1.0-0' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

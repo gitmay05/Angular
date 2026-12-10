@@ -1,0 +1,45 @@
+<section class="panel" *ngIf="geofences$ | async as geofences">
+  <div class="panel-header">
+    <div>
+      <p>Attendance Management</p>
+      <h2>Geofence Master</h2>
+    </div>
+    <a class="primary-action" routerLink="/geofences/new">Add Geofence</a>
+  </div>
+
+  <div class="filters">
+    <label>
+      Search
+      <input type="search" placeholder="Name, code, or address" [(ngModel)]="searchTerm">
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Geofence</th>
+          <th>Coordinates</th>
+          <th>Radius</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let geofence of filteredGeofences(geofences); trackBy: trackByGeofenceId">
+          <td>
+            <strong>{{ geofence.name }}</strong>
+            <small>{{ geofence.code }} · {{ geofence.address }}</small>
+          </td>
+          <td>{{ geofence.latitude }}, {{ geofence.longitude }}</td>
+          <td>{{ geofence.radiusMeters }} m</td>
+          <td><span class="status" [class.inactive]="geofence.status === 'Inactive'">{{ geofence.status }}</span></td>
+          <td class="actions">
+            <a class="ghost" [routerLink]="['/geofences', geofence.id, 'edit']">Edit</a>
+            <button type="button" class="danger" (click)="deleteGeofence(geofence)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

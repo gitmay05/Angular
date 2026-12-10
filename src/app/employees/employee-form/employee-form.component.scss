@@ -1,0 +1,149 @@
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel,
+.guide {
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  box-shadow: 0 14px 35px rgba(23, 32, 51, 0.07);
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel-header p,
+.panel-header h2,
+.guide h3,
+.guide p {
+  margin: 0;
+}
+
+.panel-header p {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.panel-header h2 {
+  font-size: 22px;
+}
+
+.panel-header a {
+  background: #eef4fb;
+  border-radius: 8px;
+  color: #24324a;
+  font-weight: 800;
+  min-height: 38px;
+  padding: 9px 14px;
+  text-decoration: none;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #4a5568;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #cfd8e6;
+  border-radius: 8px;
+  color: #172033;
+  font: inherit;
+  min-height: 42px;
+  padding: 10px 12px;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+small,
+.form-actions p {
+  color: #be123c;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-actions p {
+  margin: 0;
+  font-weight: 700;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  min-height: 40px;
+  padding: 10px 16px;
+}
+
+.cancel-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  background: #eef4fb;
+  border-radius: 8px;
+  color: #24324a;
+  font-weight: 800;
+  margin-right: 10px;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.guide {
+  background: #182235;
+  color: #ffffff;
+}
+
+.guide p {
+  color: #cad4e4;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+@media (max-width: 980px) {
+  .form-layout,
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

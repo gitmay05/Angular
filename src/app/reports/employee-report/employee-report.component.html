@@ -1,0 +1,34 @@
+<section class="panel" *ngIf="employees$ | async as employees">
+  <div class="panel-header">
+    <div>
+      <p>Reports</p>
+      <h2>Employee Report</h2>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Location</th>
+          <th>Joining Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of employees">
+          <td>
+            <strong>{{ employee.name }}</strong>
+            <small>{{ employee.role }}</small>
+          </td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.location }}</td>
+          <td>{{ employee.joiningDate | date:'mediumDate' }}</td>
+          <td><span class="status" [class.inactive]="employee.status === 'Inactive'">{{ employee.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

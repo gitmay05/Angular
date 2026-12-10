@@ -1,0 +1,35 @@
+<section class="form-panel">
+  <div class="panel-header">
+    <div>
+      <p>Master Data</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/countries">Back to Countries</a>
+  </div>
+
+  <form [formGroup]="countryForm" (ngSubmit)="saveCountry()">
+    <label>
+      Country Name
+      <input type="text" formControlName="name" placeholder="India">
+    </label>
+    <label>
+      Code
+      <input type="text" formControlName="code" placeholder="IN">
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="countryForm.invalid && countryForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/countries">Cancel</a>
+        <button type="submit">{{ countryId ? 'Submit Changes' : 'Submit Country' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

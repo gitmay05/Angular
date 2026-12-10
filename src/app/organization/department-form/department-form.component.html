@@ -1,0 +1,39 @@
+<section class="form-panel">
+  <div class="panel-header">
+    <div>
+      <p>Organization</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/departments">Back to Departments</a>
+  </div>
+
+  <form [formGroup]="departmentForm" (ngSubmit)="saveDepartment()">
+    <label>
+      Department Name
+      <input type="text" formControlName="name" placeholder="Engineering">
+    </label>
+    <label>
+      Department Code
+      <input type="text" formControlName="code" placeholder="ENG">
+    </label>
+    <label>
+      Department Head
+      <input type="text" formControlName="head" placeholder="Manager name">
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="departmentForm.invalid && departmentForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/departments">Cancel</a>
+        <button type="submit">{{ departmentId ? 'Submit Changes' : 'Submit Department' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

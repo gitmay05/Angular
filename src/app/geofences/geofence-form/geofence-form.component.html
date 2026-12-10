@@ -1,0 +1,50 @@
+<section class="form-panel">
+  <div class="panel-header">
+    <div>
+      <p>Attendance Management</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/geofences">Back to Geofences</a>
+  </div>
+
+  <form [formGroup]="geofenceForm" (ngSubmit)="saveGeofence()">
+    <label>
+      Geofence Name
+      <input type="text" formControlName="name" placeholder="Bengaluru Head Office">
+    </label>
+    <label>
+      Code
+      <input type="text" formControlName="code" placeholder="BLR-HO">
+    </label>
+    <label>
+      Latitude
+      <input type="number" formControlName="latitude" step="0.0001">
+    </label>
+    <label>
+      Longitude
+      <input type="number" formControlName="longitude" step="0.0001">
+    </label>
+    <label>
+      Radius in Meters
+      <input type="number" formControlName="radiusMeters" min="25">
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option *ngFor="let status of statuses">{{ status }}</option>
+      </select>
+    </label>
+    <label class="wide">
+      Address
+      <input type="text" formControlName="address" placeholder="Office address">
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="geofenceForm.invalid && geofenceForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/geofences">Cancel</a>
+        <button type="submit">{{ geofenceId ? 'Submit Changes' : 'Submit Geofence' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

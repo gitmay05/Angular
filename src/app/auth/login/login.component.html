@@ -1,0 +1,28 @@
+<main class="login-page">
+  <section class="login-panel">
+    <div class="brand">
+      <span>PD</span>
+      <div>
+        <strong>PeopleDesk</strong>
+        <small>Employee Management System</small>
+      </div>
+    </div>
+
+    <h1>Sign in</h1>
+    <p class="summary">Use the demo admin credentials to access protected employee, user, master data, and report pages.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="admin@peopledesk.test">
+      </label>
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="admin123">
+      </label>
+
+      <p class="error" *ngIf="loginError">{{ loginError }}</p>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+</main>

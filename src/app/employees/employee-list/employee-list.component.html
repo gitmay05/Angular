@@ -1,0 +1,102 @@
+<ng-container *ngIf="employees$ | async as employees">
+  <section class="metrics" aria-label="Employee metrics">
+    <article>
+      <span>Total Employees</span>
+      <strong>{{ employees.length }}</strong>
+      <small>Across {{ departments.length }} departments</small>
+    </article>
+    <article>
+      <span>Active Employees</span>
+      <strong>{{ activeCount$ | async }}</strong>
+      <small>Ready for project allocation</small>
+    </article>
+    <article>
+      <span>Monthly Payroll</span>
+      <strong>{{ monthlyPayroll$ | async | currency:'INR':'symbol':'1.0-0' }}</strong>
+      <small>Estimated salary outflow</small>
+    </article>
+    <article>
+      <span>Avg. Tenure</span>
+      <strong>{{ averageTenure$ | async }}</strong>
+      <small>Based on joining dates</small>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <p>Directory</p>
+        <h2>Employees</h2>
+      </div>
+      <a class="primary-action" routerLink="/employees/new">Add Employee</a>
+    </div>
+
+    <div class="filters">
+      <label>
+        Search
+        <input type="search" placeholder="Name, role, or email" [(ngModel)]="searchTerm">
+      </label>
+      <label>
+        Department
+        <select [(ngModel)]="departmentFilter">
+          <option>All</option>
+          <option *ngFor="let department of departments">{{ department }}</option>
+        </select>
+      </label>
+      <label>
+        Status
+        <select [(ngModel)]="statusFilter">
+          <option>All</option>
+          <option *ngFor="let status of statuses">{{ status }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-wrap" *ngIf="filteredEmployees(employees) as filtered">
+      <table *ngIf="filtered.length; else emptyState">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Department</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Salary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let employee of filtered; trackBy: trackByEmployeeId">
+            <td>
+              <div class="person">
+                <span>{{ employee.avatar }}</span>
+                <div>
+                  <strong>{{ employee.name }}</strong>
+                  <small>{{ employee.role }}</small>
+                </div>
+              </div>
+            </td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.location }}</td>
+            <td>
+              <span class="status" [ngClass]="employee.status.toLowerCase().replace(' ', '-')">
+                {{ employee.status }}
+              </span>
+            </td>
+            <td>{{ employee.salary | currency:'INR':'symbol':'1.0-0' }}</td>
+            <td class="actions">
+              <a class="ghost" [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
+              <button type="button" class="danger" (click)="deleteEmployee(employee)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <h3>No employees found</h3>
+          <p>Try changing the filters or add a new employee record.</p>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+</ng-container>

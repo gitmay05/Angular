@@ -1,0 +1,41 @@
+<section class="form-panel" *ngIf="departments$ | async as departments">
+  <div class="panel-header">
+    <div>
+      <p>Organization</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/designations">Back to Designations</a>
+  </div>
+
+  <form [formGroup]="designationForm" (ngSubmit)="saveDesignation()">
+    <label>
+      Designation Title
+      <input type="text" formControlName="title" placeholder="Frontend Engineer">
+    </label>
+    <label>
+      Department
+      <select formControlName="departmentId">
+        <option *ngFor="let department of departments" [ngValue]="department.id">{{ department.name }}</option>
+      </select>
+    </label>
+    <label>
+      Level
+      <input type="text" formControlName="level" placeholder="L2">
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="designationForm.invalid && designationForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/designations">Cancel</a>
+        <button type="submit">{{ designationId ? 'Submit Changes' : 'Submit Designation' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

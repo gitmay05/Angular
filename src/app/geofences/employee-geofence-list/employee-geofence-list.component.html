@@ -1,0 +1,44 @@
+<section class="panel" *ngIf="vm$ | async as vm">
+  <div class="panel-header">
+    <div>
+      <p>Attendance Management</p>
+      <h2>Employee Geofence Mapping</h2>
+    </div>
+    <a class="primary-action" routerLink="/employee-geofences/new">Add Mapping</a>
+  </div>
+
+  <div class="filters">
+    <label>
+      Search
+      <input type="search" placeholder="Employee, geofence, or shift" [(ngModel)]="searchTerm">
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Geofence</th>
+          <th>Shift</th>
+          <th>Effective Dates</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mapping of filteredMappings(vm.mappings, vm.employees, vm.geofences); trackBy: trackByMappingId">
+          <td>{{ employeeName(vm.employees, mapping.employeeId) }}</td>
+          <td>{{ geofenceName(vm.geofences, mapping.geofenceId) }}</td>
+          <td>{{ mapping.shiftName }}</td>
+          <td>{{ mapping.effectiveFrom | date:'mediumDate' }} - {{ mapping.effectiveTo | date:'mediumDate' }}</td>
+          <td><span class="status" [class.inactive]="mapping.status === 'Inactive'">{{ mapping.status }}</span></td>
+          <td class="actions">
+            <a class="ghost" [routerLink]="['/employee-geofences', mapping.id, 'edit']">Edit</a>
+            <button type="button" class="danger" (click)="deleteMapping(mapping)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

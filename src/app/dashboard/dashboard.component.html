@@ -1,0 +1,57 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <section class="metrics">
+    <article>
+      <span>Total Employees</span>
+      <strong>{{ vm.totalEmployees }}</strong>
+      <small>{{ vm.activeEmployees }} active employees</small>
+    </article>
+    <article>
+      <span>Monthly Payroll</span>
+      <strong>{{ vm.monthlyPayroll | currency:'INR':'symbol':'1.0-0' }}</strong>
+      <small>Estimated salary outflow</small>
+    </article>
+    <article>
+      <span>System Users</span>
+      <strong>{{ vm.users }}</strong>
+      <small>Login-enabled accounts</small>
+    </article>
+    <article>
+      <span>Master Records</span>
+      <strong>{{ vm.departments + vm.designations + vm.countries + vm.states + vm.cities }}</strong>
+      <small>Organization and location data</small>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel">
+      <div class="panel-header">
+        <div>
+          <p>Quick Links</p>
+          <h2>Common Actions</h2>
+        </div>
+      </div>
+      <div class="quick-links">
+        <a routerLink="/employees/new">Add Employee</a>
+        <a routerLink="/users/new">Add User</a>
+        <a routerLink="/departments/new">Add Department</a>
+        <a routerLink="/reports/employees">View Reports</a>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-header">
+        <div>
+          <p>Latest Records</p>
+          <h2>Recent Employees</h2>
+        </div>
+      </div>
+      <div class="employee-row" *ngFor="let employee of vm.recentEmployees">
+        <span>{{ employee.avatar }}</span>
+        <div>
+          <strong>{{ employee.name }}</strong>
+          <small>{{ employee.role }} · {{ employee.department }}</small>
+        </div>
+      </div>
+    </article>
+  </section>
+</ng-container>

@@ -1,0 +1,42 @@
+<section class="panel" *ngIf="vm$ | async as vm">
+  <div class="panel-header">
+    <div>
+      <p>Master Data</p>
+      <h2>States</h2>
+    </div>
+    <a class="primary-action" routerLink="/states/new">Add State</a>
+  </div>
+
+  <div class="filters">
+    <label>
+      Search
+      <input type="search" placeholder="State name or code" [(ngModel)]="searchTerm">
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Country</th>
+          <th>Code</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let state of filteredStates(vm.states); trackBy: trackByStateId">
+          <td>{{ state.name }}</td>
+          <td>{{ countryName(vm.countries, state.countryId) }}</td>
+          <td>{{ state.gstCode }}</td>
+          <td><span class="status" [class.inactive]="state.status === 'Inactive'">{{ state.status }}</span></td>
+          <td class="actions">
+            <a class="ghost" [routerLink]="['/states', state.id, 'edit']">Edit</a>
+            <button type="button" class="danger" (click)="deleteState(state)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

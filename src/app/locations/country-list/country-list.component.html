@@ -1,0 +1,40 @@
+<section class="panel" *ngIf="countries$ | async as countries">
+  <div class="panel-header">
+    <div>
+      <p>Master Data</p>
+      <h2>Countries</h2>
+    </div>
+    <a class="primary-action" routerLink="/countries/new">Add Country</a>
+  </div>
+
+  <div class="filters">
+    <label>
+      Search
+      <input type="search" placeholder="Country name or code" [(ngModel)]="searchTerm">
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Code</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let country of filteredCountries(countries); trackBy: trackByCountryId">
+          <td>{{ country.name }}</td>
+          <td>{{ country.code }}</td>
+          <td><span class="status" [class.inactive]="country.status === 'Inactive'">{{ country.status }}</span></td>
+          <td class="actions">
+            <a class="ghost" [routerLink]="['/countries', country.id, 'edit']">Edit</a>
+            <button type="button" class="danger" (click)="deleteCountry(country)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

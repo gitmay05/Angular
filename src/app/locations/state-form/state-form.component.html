@@ -1,0 +1,41 @@
+<section class="form-panel" *ngIf="countries$ | async as countries">
+  <div class="panel-header">
+    <div>
+      <p>Master Data</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/states">Back to States</a>
+  </div>
+
+  <form [formGroup]="stateForm" (ngSubmit)="saveState()">
+    <label>
+      State Name
+      <input type="text" formControlName="name" placeholder="Karnataka">
+    </label>
+    <label>
+      Country
+      <select formControlName="countryId">
+        <option *ngFor="let country of countries" [ngValue]="country.id">{{ country.name }}</option>
+      </select>
+    </label>
+    <label>
+      GST/State Code
+      <input type="text" formControlName="gstCode" placeholder="29">
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="stateForm.invalid && stateForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/states">Cancel</a>
+        <button type="submit">{{ stateId ? 'Submit Changes' : 'Submit State' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

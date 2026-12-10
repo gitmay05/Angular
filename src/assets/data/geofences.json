@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Bengaluru Head Office",
+    "code": "BLR-HO",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "radiusMeters": 250,
+    "address": "MG Road, Bengaluru",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Mumbai Sales Office",
+    "code": "MUM-SALES",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "radiusMeters": 180,
+    "address": "BKC, Mumbai",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Hyderabad Design Studio",
+    "code": "HYD-DES",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "radiusMeters": 200,
+    "address": "HITEC City, Hyderabad",
+    "status": "Inactive"
+  }
+]

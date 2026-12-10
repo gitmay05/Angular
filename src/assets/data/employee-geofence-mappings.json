@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "employeeId": 101,
+    "geofenceId": 1,
+    "effectiveFrom": "2026-04-01",
+    "effectiveTo": "2026-12-31",
+    "shiftName": "General Shift",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "employeeId": 105,
+    "geofenceId": 2,
+    "effectiveFrom": "2026-04-10",
+    "effectiveTo": "2026-12-31",
+    "shiftName": "Sales Shift",
+    "status": "Active"
+  }
+]

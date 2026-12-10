@@ -1,0 +1,147 @@
+.panel {
+  background: #ffffff;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  box-shadow: 0 14px 35px rgba(23, 32, 51, 0.07);
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel-header p,
+.panel-header h2 {
+  margin: 0;
+}
+
+.panel-header p {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.panel-header h2 {
+  font-size: 20px;
+}
+
+.primary-action,
+.ghost,
+button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 9px 14px;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 800;
+}
+
+.primary-action {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 420px);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #4a5568;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #cfd8e6;
+  border-radius: 8px;
+  color: #172033;
+  font: inherit;
+  min-height: 42px;
+  padding: 10px 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 740px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5ebf3;
+  padding: 13px 10px;
+  text-align: left;
+}
+
+th {
+  color: #718096;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+td small {
+  color: #718096;
+  display: block;
+  margin-top: 3px;
+}
+
+tbody tr:hover {
+  background: #f2f7ff;
+}
+
+.status {
+  background: #dcfce7;
+  border-radius: 999px;
+  color: #166534;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+.status.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.ghost {
+  background: #eef4fb;
+  color: #24324a;
+  margin-right: 7px;
+}
+
+.danger {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+@media (max-width: 720px) {
+  .panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

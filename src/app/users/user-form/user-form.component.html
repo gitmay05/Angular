@@ -1,0 +1,44 @@
+<section class="form-panel">
+  <div class="panel-header">
+    <div>
+      <p>User Account</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/users">Back to Users</a>
+  </div>
+
+  <form [formGroup]="userForm" (ngSubmit)="saveUser()">
+    <label>
+      Full Name
+      <input type="text" formControlName="name" placeholder="Enter user name">
+    </label>
+    <label>
+      Email
+      <input type="email" formControlName="email" placeholder="user@company.com">
+    </label>
+    <label>
+      Role
+      <select formControlName="role">
+        <option *ngFor="let role of roles">{{ role }}</option>
+      </select>
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option *ngFor="let status of statuses">{{ status }}</option>
+      </select>
+    </label>
+    <label>
+      Last Login
+      <input type="date" formControlName="lastLogin">
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="userForm.invalid && userForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/users">Cancel</a>
+        <button type="submit">{{ userId ? 'Submit Changes' : 'Submit User' }}</button>
+      </span>
+    </div>
+  </form>
+</section>

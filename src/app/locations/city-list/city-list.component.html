@@ -1,0 +1,42 @@
+<section class="panel" *ngIf="vm$ | async as vm">
+  <div class="panel-header">
+    <div>
+      <p>Master Data</p>
+      <h2>Cities</h2>
+    </div>
+    <a class="primary-action" routerLink="/cities/new">Add City</a>
+  </div>
+
+  <div class="filters">
+    <label>
+      Search
+      <input type="search" placeholder="City name or tier" [(ngModel)]="searchTerm">
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>State</th>
+          <th>Tier</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let city of filteredCities(vm.cities); trackBy: trackByCityId">
+          <td>{{ city.name }}</td>
+          <td>{{ stateName(vm.states, city.stateId) }}</td>
+          <td>{{ city.tier }}</td>
+          <td><span class="status" [class.inactive]="city.status === 'Inactive'">{{ city.status }}</span></td>
+          <td class="actions">
+            <a class="ghost" [routerLink]="['/cities', city.id, 'edit']">Edit</a>
+            <button type="button" class="danger" (click)="deleteCity(city)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

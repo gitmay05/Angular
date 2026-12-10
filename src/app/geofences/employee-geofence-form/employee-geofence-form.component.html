@@ -1,0 +1,50 @@
+<section class="form-panel" *ngIf="vm$ | async as vm">
+  <div class="panel-header">
+    <div>
+      <p>Attendance Management</p>
+      <h2>{{ pageTitle }}</h2>
+    </div>
+    <a routerLink="/employee-geofences">Back to Mappings</a>
+  </div>
+
+  <form [formGroup]="mappingForm" (ngSubmit)="saveMapping()">
+    <label>
+      Employee
+      <select formControlName="employeeId">
+        <option *ngFor="let employee of vm.employees" [ngValue]="employee.id">{{ employee.name }} - {{ employee.role }}</option>
+      </select>
+    </label>
+    <label>
+      Geofence
+      <select formControlName="geofenceId">
+        <option *ngFor="let geofence of vm.geofences" [ngValue]="geofence.id">{{ geofence.name }}</option>
+      </select>
+    </label>
+    <label>
+      Effective From
+      <input type="date" formControlName="effectiveFrom">
+    </label>
+    <label>
+      Effective To
+      <input type="date" formControlName="effectiveTo">
+    </label>
+    <label>
+      Shift Name
+      <input type="text" formControlName="shiftName" placeholder="General Shift">
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        <option *ngFor="let status of statuses">{{ status }}</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <p *ngIf="mappingForm.invalid && mappingForm.touched">Please complete all required fields correctly.</p>
+      <span>
+        <a class="cancel-action" routerLink="/employee-geofences">Cancel</a>
+        <button type="submit">{{ mappingId ? 'Submit Changes' : 'Submit Mapping' }}</button>
+      </span>
+    </div>
+  </form>
+</section>
